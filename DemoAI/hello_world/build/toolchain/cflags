@@ -1,0 +1,5 @@
+-mlongcalls
+-fno-builtin-memcpy
+-fno-builtin-memset
+-fno-builtin-bzero
+"-specs=C:/Users/Admin/OneDrive/Desktop/Embedded/MCU/Exercise/DemoAI/hello_world/build/specs/picolibc.specs"

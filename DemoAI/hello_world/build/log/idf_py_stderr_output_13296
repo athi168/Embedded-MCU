@@ -1,0 +1,43 @@
+Command: cmake -G Ninja -B C:\Users\Admin\OneDrive\Desktop\Embedded\MCU\Exercise\DemoAI\hello_world\build -DPYTHON_DEPS_CHECKED=1 -DPYTHON=C:\Users\Admin\.espressif\python_env\idf6.0_py3.11_env\Scripts\python.exe -DESP_PLATFORM=1 -DIDF_TARGET=esp32s3 -DCCACHE_ENABLE=True C:\Users\Admin\OneDrive\Desktop\Embedded\MCU\Exercise\DemoAI\hello_world
+CMake Deprecation Warning at CMakeLists.txt:1 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+
+
+Loading defaults file C:/Users/Admin/OneDrive/Desktop/Embedded/MCU/Exercise/DemoAI/hello_world/sdkconfig.defaults...
+C:\Users\Admin\AppData\Local\Temp\kconfgen_tmpcmrcqqzk:18 line was updated to CONFIG_INT_WDT=n
+C:\Users\Admin\AppData\Local\Temp\kconfgen_tmpcmrcqqzk:19 line was updated to CONFIG_TASK_WDT=n
+info: C:\Users\Admin\AppData\Local\Temp\kconfgen_tmpcmrcqqzk:16 CONFIG_FLASHMODE_QIO was replaced with CONFIG_ESPTOOLPY_FLASHMODE_QIO
+info: C:\Users\Admin\AppData\Local\Temp\kconfgen_tmpcmrcqqzk:18 CONFIG_INT_WDT was replaced with CONFIG_ESP_INT_WDT
+info: C:\Users\Admin\AppData\Local\Temp\kconfgen_tmpcmrcqqzk:19 CONFIG_TASK_WDT was replaced with CONFIG_ESP_TASK_WDT_INIT
+warning: unknown kconfig symbol 'ESP32_DEFAULT_CPU_FREQ_MHZ' assigned to '240' in C:/Users/Admin/OneDrive/Desktop/Embedded/MCU/Exercise/DemoAI/hello_world/sdkconfig.defaults
+Configuration Report               
++---------------------------------+
+|  Parser Version: 1              |
+|  Verbosity: default             |
+|  Defaults policy: sdkconfig     |
+|  Status: Finished successfully  |
+|                                 |
++---------------------------------+
+CMake Deprecation Warning at managed_components/espressif__esp-nn/CMakeLists.txt:1 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+
+
+CMake Deprecation Warning at managed_components/espressif__esp-tflite-micro/CMakeLists.txt:3 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+
+

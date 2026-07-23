@@ -14,11 +14,12 @@
 #define GPIO_OUT_W1TC_REG (*(volatile unsigned int*)(GPIO_BASE + 0x000C))
 
 #define LED_PIN 8
-#define TX_PIN 17
-#define RX_PIN 18
+#define TX_PIN 43
+#define RX_PIN 44
 
 #define LED_ON 1
 #define LED_OFF 2
+#define ERROR 3
 
 void Led_init_register (void)
 {
@@ -38,9 +39,9 @@ void Uart_init_driver (void)
       .flow_ctrl = UART_HW_FLOWCTRL_DISABLE,
       .source_clk = UART_SCLK_DEFAULT,
   };
-  ESP_ERROR_CHECK(uart_param_config(UART_NUM_1, &uart_config));
-  ESP_ERROR_CHECK(uart_set_pin(UART_NUM_1, TX_PIN, RX_PIN, UART_PIN_NO_CHANGE, UART_PIN_NO_CHANGE));
-  ESP_ERROR_CHECK(uart_driver_install(UART_NUM_1, 256, 0, 0, NULL, 0));
+  ESP_ERROR_CHECK(uart_param_config(UART_NUM_0, &uart_config));
+  ESP_ERROR_CHECK(uart_set_pin(UART_NUM_0, TX_PIN, RX_PIN, UART_PIN_NO_CHANGE, UART_PIN_NO_CHANGE));
+  ESP_ERROR_CHECK(uart_driver_install(UART_NUM_0, 256, 0, 0, NULL, 0));
 }
 
 void process_command(int status)
@@ -49,31 +50,16 @@ void process_command(int status)
     {
         case LED_ON:
             GPIO_OUT_W1TS_REG = (1 << LED_PIN);
-            uart_write_bytes(UART_NUM_1, "\r\nDen da bat!\r\n", 15);
+            uart_write_bytes(UART_NUM_0, "\r\nDen da bat!\r\n", 16);
             break;
 
         case LED_OFF:
             GPIO_OUT_W1TC_REG = (1 << LED_PIN);
-            uart_write_bytes(UART_NUM_1, "\r\nDen da tat!\r\n", 15);
+            uart_write_bytes(UART_NUM_0, "\r\nDen da tat!\r\n", 16);
             break;
+    }
+}
 
-        default:
-            uart_write_bytes(UART_NUM_1, "\r\nKhong xac dinh!\r\n", 15);
-            break;
-    }
-}
-int GetCommand(char *buffer)
-{
-    if(strcmp(buffer, "LED ON") == 0)
-    {
-        return LED_ON;
-    }
-    if(strcmp(buffer, "LED OFF") == 0)
-    {
-        return LED_OFF;
-    }
-        return 0;
-}
 void app_main()
 {
     Led_init_register();
@@ -83,26 +69,26 @@ void app_main()
     int buffer_idx= 0;
     while(1)
     {
-        int len = uart_read_bytes(UART_NUM_1, data, 1, portMAX_DELAY);
+        int len = uart_read_bytes(UART_NUM_0, data, 1, portMAX_DELAY);
         if(len > 0)
         {
             char ch = (char) data[0];
-            uart_write_bytes(UART_NUM_1, &ch, 1);
-            if(ch == '\r' || ch == '\n')
+            if(buffer_idx < sizeof(buffer) - 1)
             {
-                if(buffer_idx > 0)
-                {
+                buffer[buffer_idx++] = ch;
                 buffer[buffer_idx] = '\0';
-                process_command(GetCommand(buffer));
-                }
-                buffer_idx = 0;
-                memset(buffer, 0, sizeof(buffer));
-            }
-            else
-            {
-                if(buffer_idx < sizeof(buffer) - 1)
+
+                if(strcmp(buffer, "LED ON") == 0)
                 {
-                    buffer[buffer_idx++] = ch;
+                    process_command(LED_ON);
+                    buffer_idx = 0;
+                    buffer[0] = '\0';
+                }
+                else if(strcmp(buffer, "LED OFF") == 0)
+                {
+                    process_command(LED_OFF);
+                    buffer_idx = 0;
+                    buffer[0] = '\0';
                 }
             }
         }
